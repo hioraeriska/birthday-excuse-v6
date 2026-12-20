@@ -9,9 +9,15 @@ EXCUSE = (
 )
 
 
-def main() -> None:
-    if not 1 <= len(EXCUSE) <= 200 or "\n" in EXCUSE:
+def validate(text: str) -> str:
+    """Return the excuse unchanged, or raise if it breaks the one-line gate."""
+    if not 1 <= len(text) <= 200 or "\n" in text or not text.strip():
         raise ValueError("excuse must be one line of at most 200 characters")
+    return text
+
+
+def main() -> None:
+    validate(EXCUSE)
     out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(EXCUSE + "\n", encoding="utf-8")
